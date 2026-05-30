@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C L Salon 名髮廊 - Birmingham</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    
+</head>
+<style>
+    :root {
+    --cream-bg: #F5EFE6;
+    --terracotta: #C4956A;
+    --terracotta-dark: #B38559;
+    --text-dark: #2c2c2c;
+    --text-muted: #6c757d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--cream-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, .section-title, .hero-title, .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1633681926035-ec1ac984418a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 0 20px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.btn-custom {
+    background-color: var(--terracotta);
+    color: white;
+    padding: 12px 40px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-custom:hover {
+    background-color: var(--terracotta-dark);
+    color: white;
+}
+
+/* Services Section */
+.services-section {
+    background-color: var(--cream-bg);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    border: 1px solid rgba(196, 149, 106, 0.2);
+    height: 100%;
+}
+
+.service-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.service-line {
+    width: 50px;
+    height: 2px;
+    background-color: var(--terracotta);
+}
+
+/* About Section */
+.about-section {
+    background-color: white;
+}
+
+.about-text {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--terracotta);
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* Private Room Banner */
+.private-room-banner {
+    background-color: var(--terracotta);
+    color: white;
+}
+
+.banner-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.banner-text {
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+
+/* Gallery Section */
+.gallery-section {
+    background-color: var(--cream-bg);
+}
+
+.polaroid-card {
+    background: white;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.polaroid-card:hover {
+    transform: rotate(-1deg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.polaroid-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Hours Section */
+.hours-section {
+    background-color: white;
+}
+
+.hours-icon {
+    font-size: 3rem;
+    color: var(--terracotta);
+}
+
+.hours-days {
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.hours-time {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+}
+
+/* Contact Section */
+.contact-section {
+    background-color: var(--cream-bg);
+}
+
+.contact-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.contact-icon {
+    font-size: 2rem;
+    color: var(--terracotta);
+}
+
+.contact-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.contact-text {
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.contact-link {
+    color: var(--terracotta);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--terracotta-dark);
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a;
+    color: white;
+}
+
+.footer-title {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.footer-text {
+    color: #999;
+}
+
+.footer-heading {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 1rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #999;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-address {
+    color: #999;
+    font-size: 0.875rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    color: #999;
+    font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.75rem;
+    }
+
+    .hero-text {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .banner-title {
+        font-size: 1.5rem;
+    }
+
+    .banner-text {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+}
+
+
+</style>
+
+<body>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">C L Salon 名髮廊</h1>
+            <h2 class="hero-subtitle">Where Every Woman Is Welcome</h2>
+            <p class="hero-text">Birmingham's inclusive hair sanctuary</p>
+            <button class="btn btn-custom btn-lg">Book Now</button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-2">Our Services</h2>
+            <p class="text-center text-muted mb-5">Expert care for every style and texture</p>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Japanese Hair Straightening</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Haircut & Trim</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Wash & Blow Dry</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Colour & Highlights</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Balayage</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Hair Extensions</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Perm</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Hair Treatment</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <h3>Private Room</h3>
+                        <div class="service-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h2 class="section-title mb-4">Built on Craft & Inclusion</h2>
+                    <p class="about-text mb-4">
+                        At C L Salon, we believe beauty has no boundaries. Our team of skilled stylists
+                        brings years of expertise in diverse hair types and textures, creating a welcoming
+                        space where every woman feels celebrated. From traditional techniques to modern trends,
+                        we craft personalized experiences that honor your unique beauty.
+                    </p>
+
+                    <div class="row text-center mt-5">
+                        <div class="col-4">
+                            <div class="stat-number">7</div>
+                            <div class="stat-label">Days a Week</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Services</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number">1</div>
+                            <div class="stat-label">Private Room</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1706629503634-2de20b65080e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200"
+                         alt="Salon interior"
+                         class="img-fluid rounded shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Private Room Banner -->
+    <section class="private-room-banner py-5">
+        <div class="container text-center">
+            <h2 class="banner-title mb-3">Private Room Available</h2>
+            <p class="banner-text">Exclusively for Muslim female guests. Full privacy, no compromise.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-2">Our Work</h2>
+            <p class="text-center text-muted mb-5">Moments of transformation</p>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="polaroid-card">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Gallery 1">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="polaroid-card">
+                        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Gallery 2">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="polaroid-card">
+                        <img src="https://images.unsplash.com/photo-1706629503650-cade709d15e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Gallery 3">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="polaroid-card">
+                        <img src="https://images.unsplash.com/photo-1629397685944-7073f5589754?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Gallery 4">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="polaroid-card">
+                        <img src="https://images.unsplash.com/photo-1613754773306-532ec48b0de5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Gallery 5">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="polaroid-card">
+                        <img src="https://images.unsplash.com/photo-1706629505300-168aa1604912?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="Gallery 6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hours Section -->
+    <section id="hours" class="hours-section py-5 bg-white">
+        <div class="container text-center">
+            <i class="fas fa-clock hours-icon mb-3"></i>
+            <h2 class="section-title mb-4">Opening Hours</h2>
+            <p class="hours-days">Open Every Day</p>
+            <p class="hours-time">10:00 AM – 6:00 PM</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Visit Us</h2>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt contact-icon mb-3"></i>
+                        <h3 class="contact-title">Location</h3>
+                        <p class="contact-text">
+                            Unit 2 China Court Building<br>
+                            3 Bath Passage<br>
+                            Birmingham B5 4ST
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="contact-card">
+                        <i class="fas fa-phone contact-icon mb-3"></i>
+                        <h3 class="contact-title">Contact</h3>
+                        <p class="contact-text mb-2">
+                            Phone: <a href="tel:01216225877" class="contact-link">0121-622 5877</a>
+                        </p>
+                        <p class="contact-text mb-4">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Sharon:
+                            <a href="https://wa.me/447833463669" class="contact-link">07833 463 669</a>
+                        </p>
+                        <button class="btn btn-custom">Book on Fresha</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3 class="footer-title">C L Salon 名髮廊</h3>
+                    <p class="footer-text">Where Every Woman Is Welcome</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h4 class="footer-heading mb-3">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h4 class="footer-heading mb-3">Visit Us</h4>
+                    <p class="footer-address">
+                        Unit 2 China Court Building<br>
+                        3 Bath Passage<br>
+                        Birmingham B5 4ST
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom mt-5 pt-4">
+                <p class="text-center">&copy; 2026 C L Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+     <script>
+
+  /* Smooth Scroll */
+
+script.js
+// Custom JavaScript for C L Salon Website
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // Smooth scrolling for navigation links
+    const navLinks = document.querySelectorAll('a[href^="#"]');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Add animation on scroll for service cards
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe service cards
+    const serviceCards = document.querySelectorAll('.service-card');
+    serviceCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+
+    // Observe polaroid cards
+    const polaroidCards = document.querySelectorAll('.polaroid-card');
+    polaroidCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+
+    // Book Now button functionality
+    const bookButtons = document.querySelectorAll('.btn-custom');
+    bookButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // You can replace this with actual booking functionality
+            alert('Thank you for your interest! Please call us at 0121-622 5877 or WhatsApp Sharon at 07833 463 669 to book your appointment.');
+        });
+    });
+
+    // Add parallax effect to hero section
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero-section');
+
+        if (hero) {
+            hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+        }
+    });
+
+    // Random rotation for polaroid cards
+    const polaroids = document.querySelectorAll('.polaroid-card');
+    polaroids.forEach((polaroid, index) => {
+        const randomRotation = (Math.random() - 0.5) * 4; // Random rotation between -2 and 2 degrees
+        polaroid.style.transform = `rotate(${randomRotation}deg)`;
+
+        polaroid.addEventListener('mouseenter', function() {
+            this.style.transform = 'rotate(0deg) scale(1.05)';
+        });
+
+        polaroid.addEventListener('mouseleave', function() {
+            this.style.transform = `rotate(${randomRotation}deg) scale(1)`;
+        });
+    });
+
+});
+</script>
+</body>
+</html>
